@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Relay</h1>
+    <span class="tagline">Your workflow-aware teammate</span>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <label for="projectSelect">Project</label>
+      <select id="projectSelect"></select>
+      <form id="newProject" class="inline">
+        <input id="newProjectName" placeholder="New project name" required maxlength="60" aria-label="New project name">
+        <button type="submit">Add</button>
+      </form>
+
+      <nav id="tabs" aria-label="Sections">
+        <button class="tab" data-tab="add">Add notes</button>
+        <button class="tab" data-tab="ask">Ask</button>
+        <button class="tab" data-tab="commitments">Commitments</button>
+        <button class="tab" data-tab="brief">Brief</button>
+        <button class="tab" data-tab="draft">Draft</button>
+        <button class="tab" data-tab="style">My style</button>
+      </nav>
+
+      <p class="privacy">Everything stays in this browser. Nothing is uploaded.</p>
+    </aside>
+
+    <main>
+      <!-- Add notes -->
+      <section id="panel-add" class="panel" hidden>
+        <h2>Add notes to this project</h2>
+        <p class="hint">Paste meeting notes, emails or chat messages. Relay files them under the project and spots promises like "Sam will send the draft by Friday."</p>
+        <form id="addForm">
+          <label for="source">Where is it from?</label>
+          <select id="source">
+            <option>note</option>
+            <option>meeting</option>
+            <option>email</option>
+            <option>chat</option>
+          </select>
+          <label for="addText">Text</label>
+          <textarea id="addText" rows="7" required placeholder="Sam will send the revised contract by Friday. I'll book the legal review tomorrow."></textarea>
+          <div class="row">
+            <button type="submit" class="primary">Save to project</button>
+            <button type="button" id="sampleBtn" class="ghost">Load sample data</button>
+          </div>
+        </form>
+        <div id="addResult" role="status"></div>
+      </section>
+
+      <!-- Ask -->
+      <section id="panel-ask" class="panel" hidden>
+        <h2>Ask about this project</h2>
+        <form id="askForm" class="inline">
+          <input id="askInput" required placeholder="Where did we land on the vendor contract?" aria-label="Your question">
+          <button type="submit" class="primary">Ask</button>
+        </form>
+        <div id="askResult" role="status"></div>
+      </section>
+
+      <!-- Commitments -->
+      <section id="panel-commitments" class="panel" hidden>
+        <h2>Open commitments</h2>
+        <div id="commitList"></div>
+      </section>
+
+      <!-- Brief -->
+      <section id="panel-brief" class="panel" hidden>
+        <h2>Project brief</h2>
+        <div id="briefOut"></div>
+      </section>
+
+      <!-- Draft -->
+      <section id="panel-draft" class="panel" hidden>
+        <h2>Draft a message</h2>
+        <p class="hint">Drafts use your greeting and sign-off from "My style." Nothing is queued until you approve it.</p>
+        <form id="draftForm">
+          <label for="draftTo">To</label>
+          <input id="draftTo" required placeholder="Sam" maxlength="80">
+          <label for="draftInstr">What should it say?</label>
+          <textarea id="draftInstr" rows="4" required placeholder="Can you confirm the contract is on track?"></textarea>
+          <button type="submit" class="primary">Create draft</button>
+        </form>
+        <div id="draftOut"></div>
+        <h3>Approved messages</h3>
+        <ul id="outboxList" class="plain"></ul>
+      </section>
+
+      <!-- Style -->
+      <section id="panel-style" class="panel" hidden>
+        <h2>My style</h2>
+        <p class="hint">This is everything Relay knows about how you write. Edit or remove anything.</p>
+        <form id="styleForm">
+          <label for="styleTone">Tone</label>
+          <input id="styleTone" maxlength="80">
+          <div class="two">
+            <div>
+              <label for="styleGreeting">Greeting</label>
+              <input id="styleGreeting" maxlength="40">
+            </div>
+            <div>
+              <label for="styleSignoff">Sign-off</label>
+              <input id="styleSignoff" maxlength="40">
+            </div>
+          </div>
+          <label for="styleDetail">Detail level</label>
+          <select id="styleDetail">
+            <option value="short">Short</option>
+            <option value="medium">Medium</option>
+            <option value="detailed">Detailed</option>
+          </select>
+          <button type="submit" class="primary">Save style</button>
+        </form>
+
+        <h3>Writing rules</h3>
+        <form id="noteForm" class="inline">
+          <input id="noteInput" placeholder="e.g. never use exclamation marks" maxlength="120" aria-label="New writing rule">
+          <button type="submit">Add rule</button>
+        </form>
+        <ul id="notesList" class="plain"></ul>
+
+        <h3>Your data</h3>
+        <div class="row">
+          <button type="button" id="resetStyle" class="ghost">Reset style</button>
+          <button type="button" id="eraseAll" class="danger">Erase all data</button>
+        </div>
+        <div id="styleStatus" role="status"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
